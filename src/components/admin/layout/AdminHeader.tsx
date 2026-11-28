@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAdminContext } from "@/context/AdminContext";
 import {
-  Bell,
   ChevronDown,
   ChevronRight,
   ExternalLink,
@@ -89,23 +88,8 @@ export default function AdminHeader() {
         </nav>
       </div>
 
+      {/* Lonceng notifikasi dihapus: notifikasi masuk Fase 2 (PRD). */}
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-          type="button"
-          aria-label="Notifikasi (ada yang belum dibaca)"
-          className="relative rounded-lg p-2 text-[#556658] transition hover:bg-admin-bg"
-        >
-          <Bell size={20} />
-          <span
-            aria-hidden="true"
-            className="absolute right-1 top-1 h-2 w-2 rounded-full bg-red-500"
-          />
-        </motion.button>
-
-        <div className="h-6 w-px bg-admin-border" />
-
         {/*
           Dropdown akun — pola yang sama dengan navbar situs utama. Menggantikan
           ikon Settings (tidak berfungsi, dobel dengan sidebar) dan menjadi

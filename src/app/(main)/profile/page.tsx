@@ -54,7 +54,7 @@ export default function ProfilePage() {
     () =>
       currentUser
         ? getProfileStats(currentUser.id)
-        : { posts: 0, followers: 0, following: 0 },
+        : { posts: 0 },
     [currentUser],
   );
 

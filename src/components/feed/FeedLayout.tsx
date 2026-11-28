@@ -5,13 +5,11 @@ import { motion } from "framer-motion";
 
 import CategorySidebar, { ALL_CATEGORIES } from "./CategorySidebar";
 import FeedContent from "./FeedContent";
-import SuggestionsSidebar from "./SuggestionsSidebar";
+import CommunitySidebar from "./CommunitySidebar";
 
 import { useAuth } from "@/hooks/useAuth";
 import { useFeedPosts } from "@/hooks/useFeedPosts";
 import { useCategories } from "@/hooks/useCategories";
-
-import { getSuggestedUsers } from "@/lib/feedHelpers";
 
 export default function FeedLayout() {
   const { currentUser, isLoggedIn } = useAuth();
@@ -23,8 +21,6 @@ export default function FeedLayout() {
     categories.find((category) => category.slug === activeCategory) ?? null;
 
   const feed = useFeedPosts(activeCategoryObj?.id ?? null);
-
-  const suggestedUsers = getSuggestedUsers(currentUser?.id);
 
   return (
     <motion.div
@@ -81,7 +77,7 @@ export default function FeedLayout() {
             transition={{ delay: 0.16 }}
             className="hidden lg:block"
           >
-            <SuggestionsSidebar suggestedUsers={suggestedUsers} />
+            <CommunitySidebar />
           </motion.div>
         </div>
       </div>

@@ -3,7 +3,7 @@
 import { motion, type Variants } from "framer-motion";
 import { Pencil, ShieldCheck } from "lucide-react";
 import type { User } from "@/types/feed.types";
-import type { ProfileStats } from "@/lib/feedHelpers";
+import { formatJoinedDate, type ProfileStats } from "@/lib/feedHelpers";
 import UserAvatar from "@/components/UserAvatar";
 import AnimatedNumber from "./AnimatedNumber";
 
@@ -71,6 +71,7 @@ export default function ProfileHeader({
 }: ProfileHeaderProps) {
   const username =
     user.username || user.name.toLowerCase().replace(/\s+/g, "_");
+  const joinedLabel = user.createdAt ? formatJoinedDate(user.createdAt) : "";
 
   return (
     <motion.header
@@ -115,22 +116,32 @@ export default function ProfileHeader({
           )}
         </motion.div>
 
-        {/* Baris 2 — nama lengkap, tepat di bawah username */}
-        <motion.p
-          variants={item}
-          className="mt-2 text-center font-semibold text-[#2d4632] sm:text-left"
-        >
-          {user.name}
-        </motion.p>
+        {/* Baris 2 — nama lengkap. Disembunyikan bila sama dengan username
+            (saat ini backend belum punya kolom nama terpisah), supaya tidak
+            tampil dua kali. */}
+        {user.name !== username && (
+          <motion.p
+            variants={item}
+            className="mt-2 text-center font-semibold text-[#2d4632] sm:text-left"
+          >
+            {user.name}
+          </motion.p>
+        )}
 
-        {/* Baris 3 — statistik */}
+        {/* Baris 3 — statistik. Pengikut/mengikuti menunggu fitur follow (Fase 2). */}
         <motion.dl
           variants={item}
-          className="mt-6 flex justify-center gap-10 sm:justify-start sm:gap-12"
+          className="mt-6 flex items-end justify-center gap-10 sm:justify-start sm:gap-12"
         >
           <Stat value={stats.posts} label="postingan" delay={0.35} />
-          <Stat value={stats.followers} label="pengikut" delay={0.45} />
-          <Stat value={stats.following} label="mengikuti" delay={0.55} />
+          {joinedLabel && (
+            <div className="text-center sm:text-left">
+              <dt className="text-xs text-[#5f7163] sm:text-sm">Bergabung sejak</dt>
+              <dd className="text-sm font-semibold text-[#2d4632] sm:text-base">
+                {joinedLabel}
+              </dd>
+            </div>
+          )}
         </motion.dl>
 
         {/* Baris 4 — bio */}

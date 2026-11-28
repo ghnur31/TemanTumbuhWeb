@@ -45,12 +45,12 @@ export default function Navbar() {
   // Tutup popup saat klik di luar area atau tekan Escape.
   useDismiss(userMenuRef, userMenuOpen, () => setUserMenuOpen(false));
 
+  // Komunitas, Tentang kami, dan Visi & Misi digabung menjadi Beranda
+  // (semuanya bagian dari halaman yang sama).
   const navLinks = [
-    { name: "Komunitas", href: "/" },
-    { name: "Tentang kami", href: "/#tentang-kami" },
-    { name: "Visi & Misi", href: "/#visi-misi" },
+    { name: "Beranda", href: "/" },
     { name: "Feed", href: "/feed" },
-    { name: "Agenda Mendatang", href: "/jadwal-aktivitas" },
+    { name: "Agenda", href: "/jadwal-aktivitas" },
   ];
 
   const isAdmin = currentUser?.role === "admin";

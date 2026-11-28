@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Heart, MessageCircle, MoreVertical } from "lucide-react";
+import { Heart, MessageCircle } from "lucide-react";
 import type { Post } from "@/types/post.types";
 
 interface PostActionsProps {
@@ -12,6 +12,7 @@ interface PostActionsProps {
 }
 
 // Tombol share dihapus: backend tidak punya fitur share (Fase 2, FE-32).
+// Menu "Opsi lainnya" (⋮) dihapus sampai edit/hapus posting (PRD F5) dibuat.
 export default function PostActions({
   post,
   isLoggedIn,
@@ -26,7 +27,7 @@ export default function PostActions({
     }`;
 
   return (
-    <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+    <div className="pt-3 border-t border-gray-100">
       <div className="flex items-center gap-2">
         <button
           type="button"
@@ -60,17 +61,6 @@ export default function PostActions({
           </span>
         </button>
       </div>
-
-      {isLoggedIn && (
-        <button
-          type="button"
-          className="p-2 rounded-lg hover:bg-gray-100 text-gray-600 transition-all"
-          aria-label="Opsi lainnya"
-          title="Opsi lainnya"
-        >
-          <MoreVertical size={18} />
-        </button>
-      )}
     </div>
   );
 }

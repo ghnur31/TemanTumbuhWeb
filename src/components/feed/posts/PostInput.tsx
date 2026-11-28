@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ImageIcon, Smile } from "lucide-react";
+import { ImageIcon } from "lucide-react";
 import { User } from "@/types/feed.types";
 import { FEED_CONFIG } from "@/config/feedConfig";
 import UserAvatar from "@/components/UserAvatar";
@@ -34,7 +34,7 @@ export default function PostInput({ currentUser, isLoggedIn }: PostInputProps) {
       <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
         <div className="text-center">
           <p className="text-gray-700 mb-4 text-sm">
-            🌱 Masuk untuk berbagi cerita dan pengalaman Anda
+            Masuk untuk berbagi cerita dan pengalamanmu
           </p>
           <Link href="/login">
             <button className="bg-[#3a5a40] hover:bg-[#2d4632] text-white px-8 py-2.5 rounded-full font-medium text-sm transition-all transform hover:-translate-y-0.5">
@@ -63,7 +63,7 @@ export default function PostInput({ currentUser, isLoggedIn }: PostInputProps) {
             value={content}
             onChange={(e) => setContent(e.target.value.slice(0, MAX_LENGTH))}
             aria-label="Tulis postingan"
-            placeholder="Apa yang sedang Anda alami hari ini?"
+            placeholder="Apa yang sedang kamu alami hari ini?"
             className="w-full bg-transparent border-none outline-none text-gray-800 placeholder-gray-400 resize-none text-sm font-medium"
             rows={3}
           />
@@ -78,14 +78,6 @@ export default function PostInput({ currentUser, isLoggedIn }: PostInputProps) {
                 title="Tambah gambar"
               >
                 <ImageIcon size={18} />
-              </button>
-              <button
-                type="button"
-                className="p-2 hover:bg-gray-100 rounded-lg text-gray-600 transition-all"
-                aria-label="Tambah emoji"
-                title="Tambah emoji"
-              >
-                <Smile size={18} />
               </button>
             </div>
 

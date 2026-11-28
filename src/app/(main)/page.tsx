@@ -4,9 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Users, Sparkles, Quote, ArrowRight } from "lucide-react";
 import { motion, Variants } from "framer-motion";
-import AgendaCard from "@/components/agenda/AgendaCard";
 import FaqSection from "@/components/home/FaqSection";
-import { COMMUNITY_AGENDA } from "@/config/agendaConfig";
 
 // Helper animation variants
 const fadeInUp: Variants = {
@@ -277,57 +275,6 @@ export default function Home() {
             </motion.div>
           </motion.div>
         </div>
-      </section>
-
-      {/* Agenda Mendatang Section */}
-      <section id="agenda" className="bg-[#f6f9f5] w-full py-20 lg:py-28 mt-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col"
-        >
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <motion.div variants={fadeInUp}>
-              <h2 className="text-4xl lg:text-[44px] font-bold italic text-[#34513a] mb-4 tracking-tight">
-                Agenda Mendatang
-              </h2>
-              <p className="text-[#657668] text-[15px] lg:text-[16px] max-w-lg font-medium leading-relaxed">
-                Ruang-ruang aman yang telah kami siapkan untuk perjalananmu
-                minggu ini. Mari bertemu dan bertukar energi.
-              </p>
-            </motion.div>
-            <motion.div variants={fadeInUp}>
-              <Link
-                href="/jadwal-aktivitas"
-                className="inline-flex items-center gap-2 text-[#465a4c] font-bold text-[14px] hover:text-[#2d4632] group overflow-hidden"
-              >
-                Lihat Semua Jadwal
-                <motion.div
-                  whileHover={{ x: 5 }}
-                  transition={{ type: "spring" }}
-                >
-                  <ArrowRight size={18} />
-                </motion.div>
-              </Link>
-            </motion.div>
-          </div>
-
-          <motion.div
-            variants={staggerContainer}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
-          >
-            {COMMUNITY_AGENDA.map((agenda) => (
-              <AgendaCard
-                key={agenda.id}
-                agenda={agenda}
-                variants={fadeInUp}
-                actionHref="/jadwal-aktivitas"
-              />
-            ))}
-          </motion.div>
-        </motion.div>
       </section>
 
       {/* FAQ Section */}

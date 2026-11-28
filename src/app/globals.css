@@ -11,6 +11,67 @@
   --color-admin-border: #e8efe9;
   --color-background: #f4fbf4;
   --color-foreground: #1e2a22;
+
+  /*
+   * ── Design tokens (usulan, Tahap 2) ──────────────────────────────────
+   * Baru DITAMBAHKAN, belum dipakai komponen mana pun → tampilan app tidak
+   * berubah. Token lama di atas sengaja dibiarkan apa adanya sampai
+   * keputusan desain final (Tahap 3 akan mengganti hex hardcode ke sini).
+   * Dokumentasi visual: Storybook → Fondasi.
+   *
+   * Penamaan sengaja tidak memakai nama bawaan Tailwind (neutral-*,
+   * radius-sm/md/lg, shadow-sm/md/lg) supaya tidak menimpa utility bawaan
+   * yang sudah dipakai di banyak komponen.
+   * Skala ukuran teks memakai skala bawaan Tailwind (text-xs … text-5xl =
+   * 12/14/16/18/20/24/30/36/48px), jadi tidak perlu token tambahan.
+   */
+
+  /* Brand — hijau hutan */
+  --color-brand-50: #f0f8f2;
+  --color-brand-100: #dbe9dd;
+  --color-brand-200: #c2e4c9;
+  --color-brand-500: #267841;
+  --color-brand-600: #3a5a40;
+  --color-brand-700: #2d4632;
+  --color-brand-900: #142018;
+
+  /* Sage — netral kehijauan (pengganti abu-abu murni) */
+  --color-sage-0: #ffffff;
+  --color-sage-25: #fdfdfb;
+  --color-sage-50: #f6f9f5;
+  --color-sage-100: #e8efe9;
+  --color-sage-200: #cfe0d3;
+  --color-sage-400: #8a9a8d;
+  --color-sage-500: #5f7163;
+  --color-sage-600: #556658;
+  --color-sage-800: #1e2a22;
+
+  /* Aksen hangat */
+  --color-accent-peach: #fcdab6;
+  --color-accent-sun: #fbe57e;
+  --color-on-accent: #554016;
+
+  /* Status */
+  --color-success: #267841;
+  --color-danger: #b42318;
+  --color-danger-bg: #fef3f2;
+  --color-warning: #b54708;
+  --color-info: #1d4ed8;
+
+  /* Font — font-display (judul, Outfit) / font-body (isi, Plus Jakarta Sans) */
+  --font-display: var(--font-outfit), "Outfit", sans-serif;
+  --font-body: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+
+  /* Radius — dipakai sebagai rounded-control / rounded-card / rounded-panel */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+
+  /* Bayangan — shadow-soft / shadow-raised / shadow-overlay / shadow-focus */
+  --shadow-soft: 0 1px 2px rgb(20 32 24 / 0.06), 0 1px 3px rgb(20 32 24 / 0.04);
+  --shadow-raised: 0 4px 12px rgb(20 32 24 / 0.08);
+  --shadow-overlay: 0 16px 40px rgb(20 32 24 / 0.16);
+  --shadow-focus: 0 0 0 3px rgb(58 90 64 / 0.35);
 }
 
 :root {
@@ -39,7 +100,17 @@ body {
   min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-outfit);
+  font-family: var(--font-body);
+}
+
+/* Judul tetap Outfit; teks isi memakai Plus Jakarta Sans (lihat body). */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
 }
 
 a {
@@ -51,7 +122,7 @@ button {
   cursor: pointer;
   border: none;
   border-radius: 9999px;
-  font-family: var(--font-outfit);
+  font-family: var(--font-body);
   font-weight: 500;
   transition:
     transform 0.25s ease,

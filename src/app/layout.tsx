@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${outfit.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-[#fefefb] text-[#1e2a22]">
+      <body className="min-h-screen bg-[#fefefb] text-sage-800">
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -69,7 +69,7 @@ export default function AgendaPage() {
               type="button"
               onClick={handleSave}
               disabled={!isDirty || saving}
-              className="flex items-center gap-2 rounded-xl border border-admin-border bg-white px-4 py-2.5 text-sm font-semibold text-[#556658] hover:bg-admin-bg disabled:opacity-50"
+              className="flex items-center gap-2 rounded-xl border border-admin-border bg-white px-4 py-2.5 text-sm font-semibold text-sage-600 hover:bg-admin-bg disabled:opacity-50"
             >
               <Save size={16} />
               {saving ? "Saving..." : "Save Changes"}
@@ -94,7 +94,7 @@ export default function AgendaPage() {
           >
             <div className="mb-4 flex items-start justify-between">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-[#f0f8f2] p-3 text-primary">
+                <div className="rounded-xl bg-brand-50 p-3 text-primary">
                   <Calendar size={20} />
                 </div>
                 <StatusBadge status={event.status} />

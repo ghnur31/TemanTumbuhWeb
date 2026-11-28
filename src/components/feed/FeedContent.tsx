@@ -60,7 +60,7 @@ export default function FeedContent({
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex items-center gap-2 rounded-full border-2 border-[#3a5a40] px-6 py-2 text-sm font-medium text-[#3a5a40] transition-all hover:bg-[#3a5a40] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-brand-600 px-6 py-2 text-sm font-medium text-brand-600 transition-all hover:bg-brand-600 hover:text-white"
           >
             <RefreshCw size={16} aria-hidden="true" />
             Coba lagi
@@ -97,7 +97,7 @@ export default function FeedContent({
                 type="button"
                 onClick={onLoadMore}
                 disabled={isLoadingMore}
-                className="rounded-full border-2 border-[#3a5a40] px-8 py-2.5 text-sm font-medium text-[#3a5a40] transition-all hover:bg-[#3a5a40] hover:text-white disabled:cursor-wait disabled:opacity-60 disabled:hover:bg-transparent disabled:hover:text-[#3a5a40]"
+                className="rounded-full border-2 border-brand-600 px-8 py-2.5 text-sm font-medium text-brand-600 transition-all hover:bg-brand-600 hover:text-white disabled:cursor-wait disabled:opacity-60 disabled:hover:bg-transparent disabled:hover:text-brand-600"
               >
                 {isLoadingMore ? "Memuat…" : "Muat Lebih Banyak"}
               </button>

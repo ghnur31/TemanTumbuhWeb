@@ -9,14 +9,18 @@ jadi isinya selalu sama dengan yang dipakai app.
 
 ## Status
 
-| Tahap        | Isi                                                         | Status                                                               |
-| ------------ | ----------------------------------------------------------- | -------------------------------------------------------------------- |
-| 1 · Audit    | Inventaris warna, tipografi, radius, komponen               | Selesai                                                              |
-| 2 · Fondasi  | Token di `globals.css` + halaman ini                        | **Sedang berjalan.** Token sudah ditambahkan, belum dipakai komponen |
-| 3 · Komponen | Button, Input, Card, Badge, Dialog dan migrasi hex ke token | Menunggu keputusan desain                                            |
+| Tahap        | Isi                                                         | Status                                                                     |
+| ------------ | ----------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 1 · Audit    | Inventaris warna, tipografi, radius, komponen               | Selesai                                                                    |
+| 2 · Fondasi  | Token di `globals.css`, font, halaman Fondasi               | Selesai                                                                    |
+| 3 · Komponen | Button, Input, Card, Badge, Dialog dan migrasi hex ke token | **Sedang berjalan.** Komponen siap di Storybook, belum dipasang di halaman |
 
-> **Tampilan app belum berubah.** Token baru hanya _ditambahkan_. Mengganti warna/radius di komponen dilakukan di Tahap 3,
-> per komponen, dan setiap perubahan visual dicek di browser dulu.
+> **Keputusan desain (disetujui):** tombol utama `brand-600` (#3a5a40), tombol berbentuk pil, teks redup `#5f7163`,
+> tanpa dark mode untuk MVP, font isi Plus Jakarta Sans dan judul Outfit.
+
+## Komponen dasar
+
+Impor dari `@/components/ui`: `Button`, `ButtonLink`, `Input`, `Card`, `Badge`, `Dialog`. Contohnya ada di grup **Komponen**.
 
 ## Cara pakai token (untuk developer)
 

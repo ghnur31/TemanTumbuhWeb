@@ -37,7 +37,7 @@ export default function PostInput({ currentUser, isLoggedIn }: PostInputProps) {
             Masuk untuk berbagi cerita dan pengalamanmu
           </p>
           <Link href="/login">
-            <button className="bg-[#3a5a40] hover:bg-[#2d4632] text-white px-8 py-2.5 rounded-full font-medium text-sm transition-all transform hover:-translate-y-0.5">
+            <button className="bg-brand-600 hover:bg-brand-700 text-white px-8 py-2.5 rounded-full font-medium text-sm transition-all transform hover:-translate-y-0.5">
               Tumbuh Sekarang
             </button>
           </Link>
@@ -88,7 +88,7 @@ export default function PostInput({ currentUser, isLoggedIn }: PostInputProps) {
               <button
                 type="submit"
                 disabled={!content.trim()}
-                className="bg-[#3a5a40] hover:bg-[#2d4632] disabled:bg-gray-300 disabled:cursor-not-allowed text-white px-6 py-2 rounded-full font-medium text-sm transition-all transform hover:-translate-y-0.5"
+                className="bg-brand-600 hover:bg-brand-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white px-6 py-2 rounded-full font-medium text-sm transition-all transform hover:-translate-y-0.5"
               >
                 Berbagi
               </button>

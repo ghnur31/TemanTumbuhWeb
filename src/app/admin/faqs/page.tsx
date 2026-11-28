@@ -69,7 +69,7 @@ export default function FaqManagementPage() {
               type="button"
               onClick={handleSave}
               disabled={!isDirty || saving}
-              className="flex items-center gap-2 rounded-xl border border-admin-border bg-white px-4 py-2.5 text-sm font-semibold text-[#556658] hover:bg-admin-bg disabled:opacity-50"
+              className="flex items-center gap-2 rounded-xl border border-admin-border bg-white px-4 py-2.5 text-sm font-semibold text-sage-600 hover:bg-admin-bg disabled:opacity-50"
             >
               <Save size={16} />
               {saving ? "Saving..." : saved ? "Saved!" : "Save Changes"}

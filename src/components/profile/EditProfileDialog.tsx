@@ -73,11 +73,11 @@ export default function EditProfileDialog({
         if (e.target === dialogRef.current) onClose();
       }}
       aria-labelledby="edit-profile-title"
-      className="m-auto w-full max-w-md rounded-3xl border border-[#e8efe9] bg-[#fdfdfb] p-6 shadow-[0_24px_60px_-20px_rgba(20,32,24,0.35)] backdrop:bg-black/50"
+      className="m-auto w-full max-w-md rounded-3xl border border-sage-100 bg-sage-25 p-6 shadow-[0_24px_60px_-20px_rgba(20,32,24,0.35)] backdrop:bg-black/50"
     >
       <h2
         id="edit-profile-title"
-        className="text-lg font-bold text-[#2d4632]"
+        className="text-lg font-bold text-brand-700"
       >
         Edit Profil
       </h2>
@@ -151,7 +151,7 @@ export default function EditProfileDialog({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-[#cfe0d3] px-5 py-2.5 text-sm font-semibold text-[#556658] transition hover:bg-[#eef2ec]"
+            className="rounded-full border border-sage-200 px-5 py-2.5 text-sm font-semibold text-sage-600 transition hover:bg-[#eef2ec]"
           >
             Batal
           </button>

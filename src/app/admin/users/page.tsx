@@ -135,7 +135,7 @@ export default function UserManagementPage() {
         actions={
           <button
             type="button"
-            className="flex items-center gap-2 rounded-xl border border-admin-border bg-white px-4 py-2.5 text-sm font-semibold text-[#556658] hover:bg-admin-bg"
+            className="flex items-center gap-2 rounded-xl border border-admin-border bg-white px-4 py-2.5 text-sm font-semibold text-sage-600 hover:bg-admin-bg"
           >
             <Download size={16} />
             Export CSV

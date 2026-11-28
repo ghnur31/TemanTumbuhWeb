@@ -27,7 +27,7 @@ export default function AgendaContent() {
   const { isLoggedIn, isReady } = useAuth();
 
   return (
-    <div className="bg-[#f6f9f5] w-full pt-32 pb-24 lg:pt-40 lg:pb-28">
+    <div className="bg-sage-50 w-full pt-32 pb-24 lg:pt-40 lg:pb-28">
       <motion.div
         initial="hidden"
         animate="visible"
@@ -56,7 +56,7 @@ export default function AgendaContent() {
         {isReady && !isLoggedIn && (
           <motion.div
             variants={fadeInUp}
-            className="mt-12 rounded-[24px] bg-white border border-[#e8efe9] p-7 lg:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm"
+            className="mt-12 rounded-[24px] bg-white border border-sage-100 p-7 lg:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm"
           >
             <div>
               <h2 className="text-[22px] font-semibold text-[#25362a] mb-2">
@@ -73,7 +73,7 @@ export default function AgendaContent() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="bg-[#3a5a40] text-white px-8 py-3.5 rounded-full font-semibold inline-flex items-center gap-2 shadow-[0_10px_30px_-10px_rgba(58,90,64,0.5)]"
+                className="bg-brand-600 text-white px-8 py-3.5 rounded-full font-semibold inline-flex items-center gap-2 shadow-[0_10px_30px_-10px_rgba(58,90,64,0.5)]"
               >
                 Gabung Komunitas <ArrowRight size={18} />
               </motion.button>

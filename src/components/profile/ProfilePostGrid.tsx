@@ -34,7 +34,7 @@ export default function ProfilePostGrid({ posts }: ProfilePostGridProps) {
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#eaf6ee] text-[#2f8f4e]">
           <Sprout size={26} />
         </span>
-        <p className="font-semibold text-[#2d4632]">Belum ada postingan</p>
+        <p className="font-semibold text-brand-700">Belum ada postingan</p>
         <p className="max-w-xs text-sm text-[#657668]">
           Cerita pertamamu akan tampil di sini. Mulai dari hal kecil yang kamu
           pelajari hari ini.
@@ -56,7 +56,7 @@ export default function ProfilePostGrid({ posts }: ProfilePostGridProps) {
     >
       {posts.map((post) => (
         <motion.li key={post.id} variants={tile}>
-          <article className="group relative aspect-square overflow-hidden rounded-2xl border border-[#e8efe9] bg-[#f6f9f5]">
+          <article className="group relative aspect-square overflow-hidden rounded-2xl border border-sage-100 bg-sage-50">
             {post.image ? (
               <Image
                 src={post.image}
@@ -77,7 +77,7 @@ export default function ProfilePostGrid({ posts }: ProfilePostGridProps) {
             )}
 
             {/* Overlay statistik — muncul saat hover / fokus keyboard */}
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-6 bg-[#142018]/55 opacity-0 transition duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-6 bg-brand-900/55 opacity-0 transition duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
               <span className="flex items-center gap-1.5 text-sm font-semibold text-white">
                 <Heart size={17} className="fill-white" />
                 {post.likes}

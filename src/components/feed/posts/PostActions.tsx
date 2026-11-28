@@ -23,7 +23,7 @@ export default function PostActions({
     `flex items-center gap-2 px-3 py-2 rounded-lg transition-all ${
       disabled
         ? "text-gray-400 cursor-not-allowed"
-        : "text-gray-600 hover:bg-gray-100 hover:text-[#3a5a40]"
+        : "text-gray-600 hover:bg-gray-100 hover:text-brand-600"
     }`;
 
   return (

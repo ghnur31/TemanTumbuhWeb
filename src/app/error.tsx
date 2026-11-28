@@ -20,7 +20,7 @@ export default function RootError({
 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center">
-      <h2 className="text-lg font-semibold text-[#1e2a22]">
+      <h2 className="text-lg font-semibold text-sage-800">
         Ada yang tidak beres
       </h2>
       <p className="max-w-md text-sm text-[#5b675a]">

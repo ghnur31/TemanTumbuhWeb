@@ -45,7 +45,7 @@ export default function Home() {
         >
           <motion.h1
             variants={fadeInUp}
-            className="text-4xl sm:text-5xl lg:text-6xl xl:text-[76px] font-bold text-[#142018] leading-[1.1] mb-6 tracking-tight"
+            className="text-4xl sm:text-5xl lg:text-6xl xl:text-[76px] font-bold text-brand-900 leading-[1.1] mb-6 tracking-tight"
           >
             Lingkungan yang tepat <br className="hidden lg:block" />
             bisa mengubah segalanya
@@ -62,7 +62,7 @@ export default function Home() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="bg-[#3a5a40] text-white px-8 py-3.5 rounded-full font-semibold inline-flex items-center gap-2 shadow-[0_10px_30px_-10px_rgba(58,90,64,0.5)] text-lg"
+                className="bg-brand-600 text-white px-8 py-3.5 rounded-full font-semibold inline-flex items-center gap-2 shadow-[0_10px_30px_-10px_rgba(58,90,64,0.5)] text-lg"
               >
                 Gabung Komunitas <ArrowRight size={20} />
               </motion.button>
@@ -89,7 +89,7 @@ export default function Home() {
             <motion.div
               animate={{ y: [0, -15, 0], rotate: [-12, -8, -12] }}
               transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="absolute -bottom-8 -left-8 md:bottom-12 md:-left-12 lg:bottom-16 lg:-left-16 bg-[#fcdab6] rounded-full w-[130px] h-[130px] flex flex-col justify-center items-center shadow-2xl z-20"
+              className="absolute -bottom-8 -left-8 md:bottom-12 md:-left-12 lg:bottom-16 lg:-left-16 bg-accent-peach rounded-full w-[130px] h-[130px] flex flex-col justify-center items-center shadow-2xl z-20"
             >
               <span className="text-2xl font-extrabold text-[#523824] -rotate-[10deg]">
                 12k+
@@ -112,7 +112,7 @@ export default function Home() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={fadeInUp}
-          className="text-4xl lg:text-5xl font-bold text-center text-[#142018] mb-16 lg:mb-20 tracking-tight"
+          className="text-4xl lg:text-5xl font-bold text-center text-brand-900 mb-16 lg:mb-20 tracking-tight"
         >
           Tentang Kami
         </motion.h2>
@@ -122,7 +122,7 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={slideInLeft}
-            className="flex-1 text-[#556658] text-[15px] lg:text-[17px] leading-relaxed font-medium"
+            className="flex-1 text-sage-600 text-[15px] lg:text-[17px] leading-relaxed font-medium"
           >
             <p>
               Komunitas Teman Tumbuh adalah komunitas yang menjadi wadah
@@ -167,7 +167,7 @@ export default function Home() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={fadeInUp}
-          className="text-4xl lg:text-5xl font-bold text-center text-[#3a5a40] mb-16 xl:mb-24 tracking-tight"
+          className="text-4xl lg:text-5xl font-bold text-center text-brand-600 mb-16 xl:mb-24 tracking-tight"
         >
           Visi & Misi
         </motion.h2>
@@ -182,17 +182,17 @@ export default function Home() {
           >
             {/* Visi */}
             <motion.div variants={fadeInUp}>
-              <h3 className="text-2xl font-bold text-[#142018] mb-6 tracking-tight">
+              <h3 className="text-2xl font-bold text-brand-900 mb-6 tracking-tight">
                 Visi
               </h3>
               <div className="flex items-start gap-5 lg:gap-6 group">
                 <motion.div
                   whileHover={{ rotate: 15, scale: 1.1 }}
-                  className="bg-[#c2e4c9] text-[#3a5a40] w-14 h-14 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:shadow-[0_0_15px_rgba(194,228,201,0.8)]"
+                  className="bg-brand-200 text-brand-600 w-14 h-14 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:shadow-[0_0_15px_rgba(194,228,201,0.8)]"
                 >
                   <Users size={24} />
                 </motion.div>
-                <p className="text-[#556658] text-[15px] lg:text-[16px] leading-relaxed font-medium mt-1">
+                <p className="text-sage-600 text-[15px] lg:text-[16px] leading-relaxed font-medium mt-1">
                   Menjadi ekosistem pembelajaran yang inklusif dan berkelanjutan
                   dalam mengembangkan potensi individu melalui pendidikan
                   non-formal, pembentukan mindset produktif, serta kolaborasi
@@ -203,7 +203,7 @@ export default function Home() {
 
             {/* Misi */}
             <motion.div variants={fadeInUp}>
-              <h3 className="text-2xl font-bold text-[#142018] mb-6 tracking-tight">
+              <h3 className="text-2xl font-bold text-brand-900 mb-6 tracking-tight">
                 Misi
               </h3>
               <ul className="flex flex-col gap-6 lg:gap-8">
@@ -226,7 +226,7 @@ export default function Home() {
                     >
                       <Sparkles size={18} />
                     </motion.div>
-                    <p className="text-[#556658] text-[14px] lg:text-[15px] leading-relaxed font-medium mt-0.5 group-hover:text-[#2c382f] transition-colors">
+                    <p className="text-sage-600 text-[14px] lg:text-[15px] leading-relaxed font-medium mt-0.5 group-hover:text-[#2c382f] transition-colors">
                       {item}
                     </p>
                   </motion.li>

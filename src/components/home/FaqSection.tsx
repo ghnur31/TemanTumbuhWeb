@@ -37,7 +37,7 @@ export default function FaqSection() {
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
         variants={fadeInUp}
-        className="text-4xl lg:text-5xl font-bold text-center text-[#142018] mb-6 tracking-tight"
+        className="text-4xl lg:text-5xl font-bold text-center text-brand-900 mb-6 tracking-tight"
       >
         Pertanyaan Umum
       </motion.h2>
@@ -62,23 +62,23 @@ export default function FaqSection() {
           <motion.details
             key={faq.id}
             variants={fadeInUp}
-            className="group bg-white rounded-[24px] border border-[#e8efe9] shadow-sm transition-shadow open:shadow-[0_20px_40px_-15px_rgba(52,81,58,0.2)]"
+            className="group bg-white rounded-[24px] border border-sage-100 shadow-sm transition-shadow open:shadow-[0_20px_40px_-15px_rgba(52,81,58,0.2)]"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[24px] px-6 py-5 lg:px-7 [&::-webkit-details-marker]:hidden">
               <span className="text-[17px] lg:text-[18px] font-semibold text-[#25362a]">
                 {faq.question}
               </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f1f4ef] text-[#3a5a40] transition-transform duration-300 group-open:rotate-180">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f1f4ef] text-brand-600 transition-transform duration-300 group-open:rotate-180">
                 <ChevronDown size={18} aria-hidden="true" />
               </span>
             </summary>
             <div className="px-6 pb-6 lg:px-7">
-              <p className="text-[#556658] text-[15px] leading-relaxed font-medium">
+              <p className="text-sage-600 text-[15px] leading-relaxed font-medium">
                 {faq.answer}
               </p>
               {faq.link && (
                 <Link href={faq.link.href} className="group/link mt-3 inline-flex">
-                  <span className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#3a5a40] hover:text-[#2d4632]">
+                  <span className="inline-flex items-center gap-1.5 text-[14px] font-bold text-brand-600 hover:text-brand-700">
                     {faq.link.label}
                     <ArrowRight
                       size={16}

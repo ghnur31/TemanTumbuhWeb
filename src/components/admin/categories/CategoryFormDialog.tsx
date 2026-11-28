@@ -219,7 +219,7 @@ export default function CategoryFormDialog({
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="rounded-xl border border-admin-border px-4 py-2 text-sm font-medium text-[#556658] hover:bg-admin-bg disabled:opacity-60"
+            className="rounded-xl border border-admin-border px-4 py-2 text-sm font-medium text-sage-600 hover:bg-admin-bg disabled:opacity-60"
           >
             Batal
           </button>

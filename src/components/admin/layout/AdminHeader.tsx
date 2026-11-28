@@ -25,7 +25,7 @@ const ROLE_LABELS: Record<string, string> = {
 };
 
 const MENU_ITEM_CLASS =
-  "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-heading transition hover:bg-[#f0f8f2]";
+  "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-heading transition hover:bg-brand-50";
 
 /** Label menu sidebar yang sedang aktif — logika pencocokan sama dengan sidebar. */
 function getPageLabel(pathname: string) {
@@ -62,7 +62,7 @@ export default function AdminHeader() {
           aria-label={sidebarOpen ? "Tutup menu samping" : "Buka menu samping"}
           aria-expanded={sidebarOpen}
           aria-controls={ADMIN_SIDEBAR_ID}
-          className="rounded-lg p-2 text-[#556658] transition hover:bg-admin-bg md:hidden"
+          className="rounded-lg p-2 text-sage-600 transition hover:bg-admin-bg md:hidden"
         >
           <Menu size={20} />
         </motion.button>

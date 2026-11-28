@@ -70,7 +70,7 @@ export default function CategorySidebar({
                 aria-pressed={isActive}
                 className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all ${
                   isActive
-                    ? "bg-[#3a5a40] text-white"
+                    ? "bg-brand-600 text-white"
                     : "bg-white text-gray-700 border border-gray-200"
                 }`}
               >
@@ -111,7 +111,7 @@ export default function CategorySidebar({
                   aria-pressed={isActive}
                   className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all ${
                     isActive
-                      ? "bg-[#3a5a40] text-white shadow-md"
+                      ? "bg-brand-600 text-white shadow-md"
                       : "text-gray-700 hover:bg-gray-50"
                   }`}
                 >

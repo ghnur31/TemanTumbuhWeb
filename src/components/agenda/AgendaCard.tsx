@@ -19,7 +19,7 @@ const TONE: Record<
   { card: string; day: string; button: string }
 > = {
   forest: {
-    card: "rounded-[24px] shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(52,81,58,0.2)] border border-[#e8efe9]",
+    card: "rounded-[24px] shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(52,81,58,0.2)] border border-sage-100",
     day: "bg-[#486a4e] text-white",
     button:
       "bg-[#f1f4ef] hover:bg-[#e4ebf0] hover:text-[#233326] text-[#304635]",
@@ -27,12 +27,12 @@ const TONE: Record<
   sun: {
     // Dulu salah ketik (#e1ebd) sehingga garis tepinya jadi gelap.
     card: "rounded-[24px] shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(251,229,126,0.3)] border border-[#e1ebdc]",
-    day: "bg-[#fbe57e] text-[#554016]",
-    button: "bg-[#fde272] hover:bg-[#f6d75c] text-[#554016]",
+    day: "bg-accent-sun text-on-accent",
+    button: "bg-[#fde272] hover:bg-[#f6d75c] text-on-accent",
   },
   mint: {
-    card: "rounded-3xl hover:shadow-md border border-[#e8efe9]",
-    day: "bg-[#c2e4c9] text-[#2b4c34]",
+    card: "rounded-3xl hover:shadow-md border border-sage-100",
+    day: "bg-brand-200 text-[#2b4c34]",
     button:
       "bg-[#f1f4ef] hover:bg-[#e4ebf0] hover:text-[#233326] text-[#304635]",
   },

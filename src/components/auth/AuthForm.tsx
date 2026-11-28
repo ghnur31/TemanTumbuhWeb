@@ -131,7 +131,7 @@ export default function AuthForm({ type, onSubmit }: AuthFormProps) {
               isForgotPasswordField ? (
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-medium text-[#5b675a] transition hover:text-[#2d4632]"
+                  className="text-xs font-medium text-[#5b675a] transition hover:text-brand-700"
                 >
                   Lupa Sandi?
                 </Link>

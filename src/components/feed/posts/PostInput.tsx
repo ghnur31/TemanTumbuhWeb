@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { ImageIcon } from "lucide-react";
 import { User } from "@/types/feed.types";
 import { FEED_CONFIG } from "@/config/feedConfig";
 import UserAvatar from "@/components/UserAvatar";
+import Button, { ButtonLink } from "@/components/ui/Button";
 
 interface PostInputProps {
   currentUser: User | null;
@@ -36,11 +36,7 @@ export default function PostInput({ currentUser, isLoggedIn }: PostInputProps) {
           <p className="text-gray-700 mb-4 text-sm">
             Masuk untuk berbagi cerita dan pengalamanmu
           </p>
-          <Link href="/login">
-            <button className="bg-brand-600 hover:bg-brand-700 text-white px-8 py-2.5 rounded-full font-medium text-sm transition-all transform hover:-translate-y-0.5">
-              Tumbuh Sekarang
-            </button>
-          </Link>
+          <ButtonLink href="/login">Tumbuh Sekarang</ButtonLink>
         </div>
       </div>
     );
@@ -85,13 +81,9 @@ export default function PostInput({ currentUser, isLoggedIn }: PostInputProps) {
               <span className="text-xs text-gray-500">
                 {content.length}/{MAX_LENGTH}
               </span>
-              <button
-                type="submit"
-                disabled={!content.trim()}
-                className="bg-brand-600 hover:bg-brand-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white px-6 py-2 rounded-full font-medium text-sm transition-all transform hover:-translate-y-0.5"
-              >
+              <Button type="submit" size="sm" disabled={!content.trim()}>
                 Berbagi
-              </button>
+              </Button>
             </div>
           </div>
         </div>

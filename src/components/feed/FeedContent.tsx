@@ -1,12 +1,15 @@
 "use client";
 
 import React from "react";
-import { RefreshCw } from "lucide-react";
+import { CloudOff, RefreshCw, Sprout } from "lucide-react";
 import PostInput from "./posts/PostInput";
 import PostCard from "./posts/PostCard";
 import PostCardSkeleton from "./posts/PostCardSkeleton";
 import type { User } from "@/types/feed.types";
 import type { Post } from "@/types/post.types";
+import Button from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
+import { friendlyError } from "@/lib/http/friendlyError";
 
 interface FeedContentProps {
   posts: Post[];
@@ -54,31 +57,29 @@ export default function FeedContent({
       )}
 
       {showError && (
-        <div role="alert" className="rounded-xl border border-gray-200 bg-white p-10 text-center">
-          <p className="mb-1 font-medium text-gray-800">Postingan gagal dimuat</p>
-          <p className="mb-5 text-sm text-gray-500">{error.message}</p>
-          <button
-            type="button"
-            onClick={onRetry}
-            className="inline-flex items-center gap-2 rounded-full border-2 border-brand-600 px-6 py-2 text-sm font-medium text-brand-600 transition-all hover:bg-brand-600 hover:text-white"
-          >
-            <RefreshCw size={16} aria-hidden="true" />
-            Coba lagi
-          </button>
-        </div>
+        <EmptyState
+          tone="danger"
+          icon={<CloudOff size={26} />}
+          title="Postingan gagal dimuat"
+          description={friendlyError(error)}
+          action={
+            <Button variant="secondary" onClick={onRetry} icon={<RefreshCw size={16} />}>
+              Coba lagi
+            </Button>
+          }
+        />
       )}
 
       {showEmpty && (
-        <div className="rounded-xl border border-gray-200 bg-white p-12 text-center">
-          <p className="mb-2 text-gray-500">
-            {activeCategoryName
+        <EmptyState
+          icon={<Sprout size={26} />}
+          title={
+            activeCategoryName
               ? `Belum ada postingan di kategori ${activeCategoryName}`
-              : "Belum ada postingan"}
-          </p>
-          <p className="text-sm text-gray-400">
-            Jadilah yang pertama berbagi cerita Anda!
-          </p>
-        </div>
+              : "Belum ada postingan"
+          }
+          description="Jadilah yang pertama berbagi cerita. Mulai dari hal kecil yang kamu pelajari hari ini."
+        />
       )}
 
       {!isLoading && posts.length > 0 && (
@@ -93,22 +94,17 @@ export default function FeedContent({
         <div className="flex flex-col items-center gap-2 pt-6">
           {hasNextPage ? (
             <>
-              <button
-                type="button"
-                onClick={onLoadMore}
-                disabled={isLoadingMore}
-                className="rounded-full border-2 border-brand-600 px-8 py-2.5 text-sm font-medium text-brand-600 transition-all hover:bg-brand-600 hover:text-white disabled:cursor-wait disabled:opacity-60 disabled:hover:bg-transparent disabled:hover:text-brand-600"
-              >
+              <Button variant="secondary" onClick={onLoadMore} loading={isLoadingMore}>
                 {isLoadingMore ? "Memuat…" : "Muat Lebih Banyak"}
-              </button>
+              </Button>
               {loadMoreError && !isLoadingMore && (
-                <p role="alert" className="text-sm text-red-600">
+                <p role="alert" className="text-danger text-sm">
                   Gagal memuat postingan berikutnya. Coba klik lagi.
                 </p>
               )}
             </>
           ) : (
-            <p className="text-sm text-gray-400">Sudah sampai postingan terakhir</p>
+            <p className="text-sage-500 text-sm">Sudah sampai postingan terakhir</p>
           )}
         </div>
       )}

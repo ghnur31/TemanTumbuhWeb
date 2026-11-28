@@ -5,6 +5,7 @@ import { Pencil, ShieldCheck } from "lucide-react";
 import type { User } from "@/types/feed.types";
 import { formatJoinedDate, type ProfileStats } from "@/lib/feedHelpers";
 import UserAvatar from "@/components/UserAvatar";
+import Button from "@/components/ui/Button";
 import AnimatedNumber from "./AnimatedNumber";
 
 // Kurva ease-out yang tegas di awal lalu melandai — terasa "mendarat"
@@ -99,14 +100,9 @@ export default function ProfileHeader({
             @{username}
           </h1>
 
-          <button
-            type="button"
-            onClick={onEdit}
-            className="inline-flex items-center gap-2 rounded-full border border-sage-200 bg-white px-5 py-2 text-sm font-semibold text-brand-700 transition hover:border-[#2f8f4e] hover:bg-[#eaf6ee]"
-          >
-            <Pencil size={15} />
+          <Button variant="secondary" size="sm" onClick={onEdit} icon={<Pencil size={15} />}>
             Edit Profil
-          </button>
+          </Button>
 
           {user.role === "admin" && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf6ee] px-3 py-1 text-xs font-semibold text-[#2f8f4e]">

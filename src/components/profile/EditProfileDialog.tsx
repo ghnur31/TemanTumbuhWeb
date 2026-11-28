@@ -1,8 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import type { User } from "@/types/feed.types";
 import UserAvatar from "@/components/UserAvatar";
+import Dialog from "@/components/ui/Dialog";
+import Button from "@/components/ui/Button";
+import Input from "@/components/ui/Input";
+import Textarea from "@/components/ui/Textarea";
 
 interface EditProfileDialogProps {
   user: User;
@@ -10,17 +14,11 @@ interface EditProfileDialogProps {
   onClose: () => void;
 }
 
-const FIELD_SHELL =
-  "flex items-center rounded-2xl bg-white px-4 py-2.5 shadow-[inset_0_0_0_1px_rgba(111,125,108,0.18)] transition focus-within:shadow-[inset_0_0_0_1.5px_rgba(58,90,64,0.7),0_0_0_4px_rgba(58,90,64,0.16)]";
-const FIELD_INPUT =
-  "auth-input w-full border-0 bg-transparent text-sm text-[#2a332d] outline-none placeholder:text-[#9ea49b]";
-const FIELD_LABEL =
-  "mb-1.5 block text-[0.62rem] font-semibold tracking-[0.18em] text-[#586557] uppercase";
+const FORM_ID = "edit-profile-form";
 
 /**
- * Form edit profil. Sama seperti ConfirmDialog, dibangun di atas <dialog>
- * native supaya dapat role/aria-modal, focus trap, Esc, dan pengembalian
- * fokus tanpa implementasi manual.
+ * Form edit profil di atas komponen `Dialog` (focus trap, Esc, klik latar,
+ * pengembalian fokus).
  *
  * Komponen ini HANYA dirender saat dialog terbuka (lihat pemanggilnya). Jadi
  * isi form otomatis segar dari `user` lewat initializer useState setiap kali
@@ -32,29 +30,10 @@ export default function EditProfileDialog({
   onSave,
   onClose,
 }: EditProfileDialogProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState(user.name);
   const [username, setUsername] = useState(user.username ?? "");
   const [bio, setBio] = useState(user.bio ?? "");
   const [avatar, setAvatar] = useState(user.avatar);
-
-  // Buka sebagai modal saat komponen mount (efek ke DOM, bukan setState).
-  useEffect(() => {
-    dialogRef.current?.showModal();
-  }, []);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    const handleCancel = (e: Event) => {
-      e.preventDefault(); // state `open` yang jadi sumber kebenaran
-      onClose();
-    };
-
-    dialog.addEventListener("cancel", handleCancel);
-    return () => dialog.removeEventListener("cancel", handleCancel);
-  }, [onClose]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -67,102 +46,61 @@ export default function EditProfileDialog({
   };
 
   return (
-    <dialog
-      ref={dialogRef}
-      onClick={(e) => {
-        if (e.target === dialogRef.current) onClose();
-      }}
-      aria-labelledby="edit-profile-title"
-      className="m-auto w-full max-w-md rounded-3xl border border-sage-100 bg-sage-25 p-6 shadow-[0_24px_60px_-20px_rgba(20,32,24,0.35)] backdrop:bg-black/50"
+    <Dialog
+      open
+      onClose={onClose}
+      title="Edit Profil"
+      description="Perubahan belum tersimpan ke server dan hilang saat halaman dimuat ulang. Penyimpanan profil menyusul di integrasi profil."
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose}>
+            Batal
+          </Button>
+          <Button type="submit" form={FORM_ID}>
+            Simpan
+          </Button>
+        </>
+      }
     >
-      <h2
-        id="edit-profile-title"
-        className="text-lg font-bold text-brand-700"
-      >
-        Edit Profil
-      </h2>
-      <p className="mt-1 text-sm text-[#657668]">
-        Perubahan belum tersimpan ke server dan hilang saat halaman dimuat
-        ulang. Penyimpanan profil menyusul di integrasi profil.
-      </p>
-
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-        <div className="flex items-center gap-4">
+      <form id={FORM_ID} onSubmit={handleSubmit} className="grid gap-4">
+        <div className="flex items-end gap-4">
           <UserAvatar src={avatar} name={name} size={56} />
           <div className="min-w-0 flex-1">
-            <label className="block">
-              <span className={FIELD_LABEL}>URL Avatar</span>
-              <span className={FIELD_SHELL}>
-                <input
-                  value={avatar}
-                  onChange={(e) => setAvatar(e.target.value)}
-                  placeholder="https://..."
-                  className={FIELD_INPUT}
-                />
-              </span>
-            </label>
+            <Input
+              label="URL Avatar"
+              value={avatar}
+              onChange={(e) => setAvatar(e.target.value)}
+              placeholder="https://..."
+            />
           </div>
         </div>
 
-        <label className="block">
-          <span className={FIELD_LABEL}>Nama</span>
-          <span className={FIELD_SHELL}>
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={50}
-              required
-              className={FIELD_INPUT}
-            />
-          </span>
-        </label>
+        <Input
+          label="Nama"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={50}
+          required
+        />
 
-        <label className="block">
-          <span className={FIELD_LABEL}>Nama Pengguna</span>
-          <span className={FIELD_SHELL}>
-            <input
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="temantumbuh_123"
-              maxLength={50}
-              className={FIELD_INPUT}
-            />
-          </span>
-        </label>
+        <Input
+          label="Nama Pengguna"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          placeholder="temantumbuh_123"
+          maxLength={50}
+        />
 
-        <label className="block">
-          <span className={FIELD_LABEL}>Bio</span>
-          <span className={`${FIELD_SHELL} items-start`}>
-            <textarea
-              value={bio}
-              onChange={(e) => setBio(e.target.value)}
-              rows={3}
-              maxLength={200}
-              placeholder="Ceritakan sedikit tentang dirimu"
-              className={`${FIELD_INPUT} resize-none`}
-            />
-          </span>
-          <span className="mt-1 block text-right text-[0.7rem] text-[#8aa08f]">
-            {bio.length}/200
-          </span>
-        </label>
-
-        <div className="flex justify-end gap-3 pt-1">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-full border border-sage-200 px-5 py-2.5 text-sm font-semibold text-sage-600 transition hover:bg-[#eef2ec]"
-          >
-            Batal
-          </button>
-          <button
-            type="submit"
-            className="rounded-full bg-[#2f8f4e] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1f6b39]"
-          >
-            Simpan
-          </button>
-        </div>
+        <Textarea
+          label="Bio"
+          value={bio}
+          onChange={(e) => setBio(e.target.value)}
+          rows={3}
+          maxLength={200}
+          showCount
+          placeholder="Ceritakan sedikit tentang dirimu"
+        />
       </form>
-    </dialog>
+    </Dialog>
   );
 }

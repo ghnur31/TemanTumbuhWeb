@@ -89,93 +89,76 @@
   --font-outfit: "Outfit", sans-serif;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body);
-}
-
-/* Judul tetap Outfit; teks isi memakai Plus Jakarta Sans (lihat body). */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-display);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 9999px;
-  font-family: var(--font-body);
-  font-weight: 500;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background-color 0.25s ease,
-    color 0.25s ease,
-    opacity 0.25s ease;
-}
-
-input,
-button,
-textarea,
-select {
-  font: inherit;
-}
-
-.btn-primary {
-  background-color: var(--primary);
-  color: white;
-  padding: 12px 24px;
-}
-
-.btn-primary:hover {
-  background-color: var(--primary-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(58, 90, 64, 0.2);
-}
-
-/* Indikator fokus konsisten untuk navigasi keyboard — sebelumnya beberapa
-   elemen memakai outline-none tanpa pengganti (lihat audit A3). */
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
 /*
- * Kolom form auth (AuthInput/PasswordInput) menaruh indikator fokus di
- * PEMBUNGKUS pil (lewat focus-within:shadow-*), bukan di <input> itu sendiri
- * — jadi outline bawaan di atas perlu dimatikan khusus untuk elemen ini.
- *
- * Catatan penting: kelas Tailwind `focus-visible:outline-none` TIDAK CUKUP
- * di sini. Seluruh utility Tailwind v4 dihasilkan di dalam `@layer
- * utilities`, dan menurut spesifikasi CSS Cascade Layers, style yang TIDAK
- * berada dalam layer manapun (seperti aturan `:focus-visible` di atas) SELALU
- * menang melawan style di dalam layer apa pun — berapa pun spesifisitasnya.
- * Makanya aturan ini sengaja ditulis polos di sini (di luar @layer juga),
- * supaya bersaing head-to-head secara spesifisitas dengan aturan di atas,
- * bukan kalah otomatis karena berada di layer yang lebih rendah.
+ * Gaya dasar elemen. Sengaja ditaruh di @layer base: dulu aturan ini ada di
+ * luar layer, dan menurut aturan Cascade Layers style di luar layer SELALU
+ * menang melawan utility Tailwind (yang ada di @layer utilities). Akibatnya
+ * class seperti font-bold, border, rounded-xl di <button> dan text-* di <a>
+ * diam-diam tidak berlaku. Di layer base, utility bisa menimpanya seperti
+ * seharusnya, sementara elemen tanpa class tetap memakai nilai di bawah.
  */
-.auth-input:focus-visible {
-  outline: none;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+  }
+
+  /* Judul memakai Outfit; teks isi Plus Jakarta Sans (lihat body). */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9999px;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  /* Indikator fokus untuk navigasi keyboard (audit A3). Outline mengikuti
+     radius elemen, jadi tombol pil tetap pil saat difokus. */
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Kolom form yang indikator fokusnya ada di pembungkus
+     (focus-within:shadow-*), bukan di <input> itu sendiri. */
+  .auth-input:focus-visible {
+    outline: none;
+  }
 }

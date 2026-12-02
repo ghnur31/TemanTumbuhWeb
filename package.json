@@ -4,6 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:local": "node scripts/dev-local.mjs",
+    "db:start": "cd local-backend && npx supabase@3.4.0 start",
+    "db:stop": "cd local-backend && npx supabase@3.4.0 stop",
+    "db:reset": "cd local-backend && npx supabase@3.4.0 db reset",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
